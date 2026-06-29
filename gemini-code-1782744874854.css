@@ -1,0 +1,94 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: sans-serif;
+    background: #f4f1ea;
+    overflow-x: hidden;
+}
+
+body.bloquer-scroll { overflow: hidden; }
+
+/* --- STYLE DE L'ENVELOPPE --- */
+.page-enveloppe {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    background-color: #1a1a1a;
+    z-index: 100;
+    transition: opacity 0.8s ease 1s, visibility 0.8s ease 1s;
+}
+
+.enveloppe {
+    position: relative;
+    width: 420px;
+    height: 280px;
+    background-color: #c8beab;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.rabat {
+    position: absolute; top: 0; left: 0; width: 0; height: 0;
+    border-left: 210px solid transparent;
+    border-right: 210px solid transparent;
+    border-top: 155px solid #e0d9cb;
+    transform-origin: top;
+    transition: transform 0.5s ease 0.3s, z-index 0.1s ease 0.5s;
+    z-index: 3;
+}
+
+.poche {
+    position: absolute; bottom: 0; left: 0; width: 0; height: 0;
+    border-left: 210px solid #e0d9cb;
+    border-right: 210px solid #e0d9cb;
+    border-bottom: 140px solid #e0d9cb;
+    border-top: 140px solid transparent;
+    z-index: 4;
+}
+
+.carte-animation {
+    position: absolute; bottom: 10px; left: 20px;
+    width: 380px; height: 260px;
+    background: white; z-index: 2;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.2) 0.8s;
+}
+
+/* ANIMATIONS LORSQUE L'ENVELOPPE EST OUVERTE */
+.enveloppe.ouverte .rabat { transform: rotateX(180deg); z-index: 1; }
+.enveloppe.ouverte .carte-animation { transform: translateY(-190px); z-index: 5; }
+.page-enveloppe.disparaitre { opacity: 0; visibility: hidden; }
+
+/* --- STYLE DES PAGES DE SCROLL --- */
+#contenu-principal { opacity: 0; transition: opacity 1s ease; display: none; }
+#contenu-principal.visible { opacity: 1; display: block; }
+
+.page-section {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+}
+
+.couleur-fond-carte { background: #f4f1ea; }
+.couleur-fond-programme { background: #2c3e50; color: white; }
+
+/* Juste pour styliser vos blocs de cartes/programme génériques */
+.votre-carte, .programme {
+    width: 90%; max-width: 500px; padding: 40px;
+    background: white; color: #333; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-radius: 8px;
+}
+
+.indicateur-scroll { margin-top: 30px; color: #7f8c8d; font-size: 0.9rem; }
+
+/* ANIMATION D'APPARITION DU PROGRAMME */
+.animer-au-scroll {
+    opacity: 0; transform: translateY(40px);
+    transition: all 0.8s ease;
+}
+.animer-au-scroll.actif {
+    opacity: 1; transform: translateY(0);
+}
